@@ -1,0 +1,20 @@
+function checkAnswer(selected) {
+  const correct = quiz[current].answer;
+  const result = document.getElementById("result");
+
+  if (selected === correct) {
+    result.innerHTML = "✅ सही जवाब";
+  } else {
+    result.innerHTML = "❌ गलत जवाब <br> सही उत्तर: " + correct;
+  }
+
+  setTimeout(() => {
+    current++;
+    if (current < quiz.length) {
+      result.innerHTML = "";
+      loadQuestion();
+    } else {
+      document.querySelector('.container').innerHTML = "<h2>Quiz Complete 🎉</h2>";
+    }
+  }, 2000);
+}
